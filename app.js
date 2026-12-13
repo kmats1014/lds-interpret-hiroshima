@@ -78,6 +78,10 @@ class GraceInterpretApp {
     this.shareBuildingRoomLabel = document.getElementById('shareBuildingRoomLabel');
     this.printQrPosterBtn = document.getElementById('printQrPosterBtn');
     this.sourceLangSelect = document.getElementById('sourceLangSelect');
+    this.targetLangDropdown = document.getElementById('targetLangDropdown');
+    this.targetLangDropdownBtn = document.getElementById('targetLangDropdownBtn');
+    this.targetLangTriggerText = document.getElementById('targetLangTriggerText');
+    this.targetLangMenu = document.getElementById('targetLangMenu');
     this.targetLangChips = document.getElementById('targetLangChips');
     this.targetCountBadge = document.getElementById('targetCountBadge');
     this.openShareModalBtn = document.getElementById('openShareModalBtn');
@@ -519,26 +523,41 @@ class GraceInterpretApp {
       this.targetCountBadge.style.color = currentTargets.length === 3 ? '#1d4ed8' : 'var(--primary-blue)';
     }
 
+    if (this.targetLangTriggerText) {
+      const selectedLabels = currentTargets.map((code) => {
+        const info = SUPPORTED_LANGUAGES[code];
+        return info ? `${info.flag} ${info.nameJa}` : code;
+      });
+      this.targetLangTriggerText.textContent = selectedLabels.join(' / ');
+    }
+
     const availableCodes = Object.keys(SUPPORTED_LANGUAGES);
+    const isAtLimit = currentTargets.length >= 3;
 
     for (const code of availableCodes) {
       const info = SUPPORTED_LANGUAGES[code];
       const isSource = code === currentSource;
       const isSelected = currentTargets.includes(code);
 
-      const chip = document.createElement('button');
-      chip.type = 'button';
-      chip.className = `target-chip ${isSelected ? 'active' : ''}`.trim();
-      chip.disabled = isSource;
-      chip.title = isSource
+      const optionBtn = document.createElement('button');
+      optionBtn.type = 'button';
+      optionBtn.className = `target-option ${isSelected ? 'active' : ''} ${isAtLimit ? 'is-limit' : ''}`.trim();
+      optionBtn.disabled = isSource;
+      optionBtn.setAttribute('aria-pressed', String(isSelected));
+      optionBtn.title = isSource
         ? '現在「話す言語」に指定されています'
         : isSelected
         ? `クリックして${info.nameJa}通訳を解除`
         : `クリックして${info.nameJa}を通訳先に追加（最大3言語まで選択可能）`;
 
-      chip.innerHTML = `${isSelected ? '✓ ' : ''}${info.flag} ${info.nameJa}`;
+      optionBtn.innerHTML = `
+        <span class="target-option-check">${isSelected ? '✓' : ''}</span>
+        <span>${info.flag} ${info.nameJa}</span>
+        ${isSource ? '<span class="target-option-note">話す言語</span>' : ''}
+      `;
 
-      chip.addEventListener('click', () => {
+      optionBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
         if (isSource) return;
         if (isSelected) {
           if (currentTargets.length <= 1) {
@@ -557,8 +576,21 @@ class GraceInterpretApp {
         this.rebuildContinuousBoxesFromHistory();
       });
 
-      this.targetLangChips.appendChild(chip);
+      this.targetLangChips.appendChild(optionBtn);
     }
+  }
+
+  toggleTargetLangMenu() {
+    if (!this.targetLangMenu) return;
+    const isHidden = this.targetLangMenu.hidden;
+    this.targetLangMenu.hidden = !isHidden;
+    this.targetLangDropdownBtn?.setAttribute('aria-expanded', String(isHidden));
+  }
+
+  closeTargetLangMenu() {
+    if (!this.targetLangMenu) return;
+    this.targetLangMenu.hidden = true;
+    this.targetLangDropdownBtn?.setAttribute('aria-expanded', 'false');
   }
 
   renderTargetStreamUI() {
@@ -706,6 +738,22 @@ class GraceInterpretApp {
       if (this.isListening) {
         await this.stopMicrophoneInterpretation();
         await this.startMicrophoneInterpretation();
+      }
+    });
+
+    // 通訳先（複数選択プルダウン）の開閉＆外側クリックで閉じる
+    this.targetLangDropdownBtn?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      this.toggleTargetLangMenu();
+    });
+    document.addEventListener('click', (e) => {
+      if (this.targetLangDropdown && !this.targetLangDropdown.contains(e.target)) {
+        this.closeTargetLangMenu();
+      }
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        this.closeTargetLangMenu();
       }
     });
 
@@ -893,6 +941,10 @@ class GraceInterpretApp {
         sampleInputText = sample.tl || sample.fallbackEn || sample.ja;
       } else if (this.settings.sourceLang === 'id') {
         sampleInputText = sample.id || sample.fallbackEn || sample.ja;
+      } else if (this.settings.sourceLang === 'pt') {
+        sampleInputText = sample.pt || sample.fallbackEn || sample.ja;
+      } else if (this.settings.sourceLang === 'es') {
+        sampleInputText = sample.es || sample.fallbackEn || sample.ja;
       }
       this.processRecognizedJapaneseSentence(sampleInputText);
     });

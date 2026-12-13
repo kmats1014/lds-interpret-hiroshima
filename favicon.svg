@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <linearGradient id="voxioBlue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2563eb"/>
+      <stop offset="100%" stop-color="#1d4ed8"/>
+    </linearGradient>
+    <linearGradient id="voxioTeal" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#14b8a6"/>
+      <stop offset="100%" stop-color="#0d9488"/>
+    </linearGradient>
+  </defs>
+  <path d="M8 22c0-8.3 6.7-15 15-15h15c8.3 0 15 6.7 15 15v2c0 8.3-6.7 15-15 15H21l-9.5 7.5 2.2-9C10.2 34.8 8 28.7 8 24v-2z" fill="url(#voxioBlue)"/>
+  <path d="M56 41c0 8.3-6.7 15-15 15H28c-6.9 0-12.7-4.8-14.3-11.2 1.9.5 3.9.7 5.9.7h17c9.9 0 18-8.1 18-18v-1.2c.9 1.8 1.4 3.8 1.4 5.9V41z" fill="url(#voxioTeal)"/>
+  <circle cx="24" cy="23" r="2.8" fill="#ffffff"/>
+  <circle cx="32.5" cy="23" r="2.8" fill="#ffffff"/>
+  <circle cx="41" cy="23" r="2.8" fill="#ffffff"/>
+</svg>

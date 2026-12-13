@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>LDS Interpret — 参加者用リアルタイム字幕</title>
+  <title>Voxio Live — 参加者用リアルタイム字幕</title>
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
   <script src="./mqtt.min.js"></script>
   <style>
     :root {
@@ -410,8 +411,8 @@
     <div class="header-top-row">
       <div style="display: flex; flex-direction: column; gap: 4px;">
         <div class="brand-title">
-          <span>📖</span>
-          <span id="headerTitle">LDS Interpret 字幕</span>
+          <img src="./favicon.svg" alt="Voxio" width="24" height="24" style="display: block; flex-shrink: 0;" />
+          <span id="headerTitle">Voxio Live 字幕</span>
         </div>
         <div class="room-location-bar" id="roomLocationBar" hidden>
           <span class="room-location-badge" id="roomLocationBadge">📍</span>
@@ -431,6 +432,8 @@
           <option value="en">🇺🇸 English</option>
           <option value="tl">🇵🇭 Tagalog</option>
           <option value="id">🇮🇩 Bahasa Indonesia</option>
+          <option value="pt">🇧🇷 Português (Brasil)</option>
+          <option value="es">🇪🇸 Español</option>
           <option value="ja">🇯🇵 日本語</option>
         </select>
 
@@ -494,8 +497,8 @@
 
     const UI_STRINGS = {
       en: {
-        pageTitle: 'LDS Interpret — Live Subtitles',
-        headerTitle: 'LDS Interpret Subtitles',
+        pageTitle: 'Voxio Live — Live Subtitles',
+        headerTitle: 'Voxio Live',
         langAria: 'Select subtitle language',
         audioOff: 'Listen with AI Voice',
         audioOn: 'AI Voice ON',
@@ -523,8 +526,8 @@
         reloadBtn: '🔄 Reload Page',
       },
       tl: {
-        pageTitle: 'LDS Interpret — Live na Subtitle',
-        headerTitle: 'LDS Interpret Subtitle',
+        pageTitle: 'Voxio Live — Live na Subtitle',
+        headerTitle: 'Voxio Live',
         langAria: 'Pumili ng wika ng subtitle',
         audioOff: 'Pakinggan gamit ang AI',
         audioOn: 'AI Voice ON',
@@ -552,8 +555,8 @@
         reloadBtn: '🔄 I-reload ang Pahina',
       },
       id: {
-        pageTitle: 'LDS Interpret — Terjemahan Langsung',
-        headerTitle: 'LDS Interpret Terjemahan',
+        pageTitle: 'Voxio Live — Terjemahan Langsung',
+        headerTitle: 'Voxio Live',
         langAria: 'Pilih bahasa terjemahan',
         audioOff: 'Dengarkan Suara AI',
         audioOn: 'Suara AI ON',
@@ -580,9 +583,67 @@
         libErrorSub: 'Periksa koneksi jaringan Anda dan muat ulang halaman.',
         reloadBtn: '🔄 Muat Ulang Halaman',
       },
+      pt: {
+        pageTitle: 'Voxio Live — Legendas ao Vivo',
+        headerTitle: 'Voxio Live',
+        langAria: 'Selecionar idioma das legendas',
+        audioOff: 'Ouvir com Voz IA',
+        audioOn: 'Voz IA ATIVA',
+        audioPlaying: 'Reproduzindo Voz IA…',
+        audioTitle: 'Ler em voz alta as traduções finalizadas com voz de IA',
+        fontDecTitle: 'Diminuir fonte',
+        fontIncTitle: 'Aumentar fonte',
+        themeTitle: 'Alternar tema escuro / claro',
+        statusConnecting: 'Conectando...',
+        statusReconnecting: 'Reconectando...',
+        statusStandby: 'Aguardando o host',
+        statusConnected: '🟢 Conectado (Ao Vivo)',
+        overlayConnecting: (r) => `Conectando à sala "${r}"...`,
+        overlaySub: 'Aguardando o host de interpretação (PC).<br>As legendas aparecerão automaticamente quando a transmissão começar.',
+        retryBtn: '🔄 Tentar Conectar Novamente',
+        retryingBtn: '🔄 Tentando...',
+        standbyTitle: '⏳ Aguardando o Host de Interpretação',
+        standbyDesc: (r) => `Aguardando o host na sala "<b>${r}</b>".<br>As legendas aparecerão automaticamente assim que o host iniciar.`,
+        standbyOfflineDesc: (r) => `O host (sala "<b>${r}</b>") pausou ou está reiniciando. A reconexão será automática ao retomar.`,
+        connectedTitle: '🟢 Conectado ao Host (Aguardando fala)',
+        connectedDesc: 'As legendas ao vivo aparecerão aqui assim que o orador começar...',
+        scrollLatest: '⬇ Ir para o Mais Recente',
+        libErrorTitle: '⚠️ Falha ao carregar biblioteca de comunicação',
+        libErrorSub: 'Verifique sua conexão de rede e recarregue a página.',
+        reloadBtn: '🔄 Recarregar Página',
+      },
+      es: {
+        pageTitle: 'Voxio Live — Subtítulos en Vivo',
+        headerTitle: 'Voxio Live',
+        langAria: 'Seleccionar idioma de subtítulos',
+        audioOff: 'Escuchar con Voz IA',
+        audioOn: 'Voz IA ACTIVADA',
+        audioPlaying: 'Reproduciendo Voz IA…',
+        audioTitle: 'Leer en voz alta las traducciones finalizadas con voz de IA',
+        fontDecTitle: 'Reducir texto',
+        fontIncTitle: 'Aumentar texto',
+        themeTitle: 'Cambiar tema oscuro / claro',
+        statusConnecting: 'Conectando...',
+        statusReconnecting: 'Reconectando...',
+        statusStandby: 'Esperando al anfitrión',
+        statusConnected: '🟢 Conectado (En Vivo)',
+        overlayConnecting: (r) => `Conectando a la sala "${r}"...`,
+        overlaySub: 'Esperando al anfitrión de interpretación (PC).<br>Los subtítulos aparecerán automáticamente cuando comience la transmisión.',
+        retryBtn: '🔄 Reintentar Conexión',
+        retryingBtn: '🔄 Reintentando...',
+        standbyTitle: '⏳ Esperando al Anfitrión',
+        standbyDesc: (r) => `Esperando al anfitrión en la sala "<b>${r}</b>".<br>Los subtítulos aparecerán automáticamente cuando comience.`,
+        standbyOfflineDesc: (r) => `El anfitrión (sala "<b>${r}</b>") está en pausa o reiniciando. Se reconectará automáticamente al reanudar.`,
+        connectedTitle: '🟢 Conectado al Anfitrión (Esperando voz)',
+        connectedDesc: 'Los subtítulos en vivo aparecerán aquí en cuanto comience el orador...',
+        scrollLatest: '⬇ Ir a lo Más Reciente',
+        libErrorTitle: '⚠️ Error al cargar la biblioteca de comunicación',
+        libErrorSub: 'Verifique su conexión de red y recargue la página.',
+        reloadBtn: '🔄 Recargar Página',
+      },
       ja: {
-        pageTitle: 'LDS Interpret — 参加者用リアルタイム字幕',
-        headerTitle: 'LDS Interpret 字幕',
+        pageTitle: 'Voxio Live — 参加者用リアルタイム字幕',
+        headerTitle: 'Voxio Live 字幕',
         langAria: '字幕言語の選択',
         audioOff: 'AI音声を聞く',
         audioOn: 'AI音声 ON',
@@ -789,6 +850,8 @@
         en: { h: 'Select Church Building & Room', s: 'Rooms currently streaming show a "Live" badge.' },
         tl: { h: 'Pumili ng Gusali at Silid ng Simbahan', s: 'May "Live" badge ang mga silid na kasalukuyang nagbo-broadcast.' },
         id: { h: 'Pilih Gedung & Ruangan Gereja', s: 'Ruangan yang sedang siaran menampilkan label "Live".' },
+        pt: { h: 'Selecione o Edifício e a Sala da Igreja', s: 'As salas em transmissão mostram o selo "Live".' },
+        es: { h: 'Seleccione el Edificio y Salón de la Iglesia', s: 'Los salones en transmisión muestran la etiqueta "Live".' },
         ja: { h: '視聴する教会（建物）・部屋を選択', s: '現在配信中の部屋には「Live」が表示されます。' },
       }[currentLang] || { h: 'Select Church Building & Room', s: '' };
 
