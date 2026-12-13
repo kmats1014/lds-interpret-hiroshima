@@ -404,6 +404,40 @@
     .live-pill[hidden] {
       display: none !important;
     }
+    /* Voxio Signature Brand Identity (Blue x Teal Dual-Aura) */
+    body {
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(560px circle at 10% 10%, rgba(37, 99, 235, 0.07), transparent 60%),
+        radial-gradient(520px circle at 90% 85%, rgba(20, 184, 166, 0.085), transparent 60%);
+    }
+    body[data-theme="dark"] {
+      background-image:
+        radial-gradient(560px circle at 10% 10%, rgba(37, 99, 235, 0.16), transparent 60%),
+        radial-gradient(520px circle at 90% 85%, rgba(20, 184, 166, 0.14), transparent 60%);
+    }
+    .viewer-header {
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+    }
+    body[data-theme="dark"] .viewer-header {
+      background: rgba(17, 24, 39, 0.85);
+      border-bottom-color: rgba(255, 255, 255, 0.09);
+    }
+    .btn-audio {
+      border-radius: 999px !important;
+      border-color: rgba(13, 148, 136, 0.35) !important;
+      color: #0f766e !important;
+      background: rgba(13, 148, 136, 0.09) !important;
+    }
+    .btn-audio.is-active {
+      background: linear-gradient(135deg, #14b8a6 0%, #0d9488 100%) !important;
+      color: #ffffff !important;
+      border-color: transparent !important;
+      box-shadow: 0 4px 14px rgba(13, 148, 136, 0.3);
+    }
   </style>
 </head>
 <body data-theme="light">
