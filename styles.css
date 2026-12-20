@@ -2086,6 +2086,8 @@ body {
 }
 
 .app-header {
+  position: relative;
+  z-index: 300;
   background: rgba(255, 255, 255, 0.84);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
@@ -2139,6 +2141,8 @@ body {
 
 /* 操作バー（フローティング質感） */
 .audio-control-bar {
+  position: relative;
+  z-index: 200;
   background: rgba(255, 255, 255, 0.9);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
@@ -2187,6 +2191,8 @@ body {
 
 /* ライブストリーム本体カード */
 .live-stage {
+  position: relative;
+  z-index: 10;
   background: rgba(255, 255, 255, 0.88);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
