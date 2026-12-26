@@ -211,6 +211,39 @@ body {
   height: 28px;
 }
 
+.picto-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #475569;
+}
+
+.picto-icon svg {
+  width: 15px;
+  height: 15px;
+  display: block;
+}
+
+.picto-badge {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: #f1f5f9;
+  color: #334155;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.picto-badge svg {
+  width: 16px;
+  height: 16px;
+  display: block;
+}
+
+.settings-menu-item:hover .picto-badge {
+  background: rgba(37, 99, 235, 0.1);
+  color: #2563eb;
+}
+
 .menu-item-text {
   flex: 1;
   min-width: 0;
