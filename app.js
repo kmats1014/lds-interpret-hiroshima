@@ -66,6 +66,70 @@ class GraceInterpretApp {
     this.restoreSavedHistoryToStream();
     this.updateHeaderStatus();
     this.initHostPeer();
+    this.autoSyncOfficialGlossary();
+  }
+
+  /**
+   * URLアクセス時に共通マスター（lds-interpret/glossary-backup.json）から最新教会用語集を自動取得・マージ
+   */
+  async autoSyncOfficialGlossary() {
+    const SYNC_META_KEY = 'grace_interpret_glossary_synced_at_v1';
+    const ts = Date.now();
+    const candidates = [
+      `https://kmats1014.github.io/lds-interpret/glossary-backup.json?t=${ts}`,
+      `./glossary-backup.json?t=${ts}`,
+    ];
+
+    let data = null;
+    for (const url of candidates) {
+      try {
+        const res = await fetch(url, { cache: 'no-store' });
+        if (res.ok) {
+          const json = await res.json();
+          if (json && Array.isArray(json.terms) && json.terms.length > 0) {
+            data = json;
+            break;
+          }
+        }
+      } catch {}
+    }
+    if (!data) return;
+
+    const remoteUpdatedAt = String(data.updatedAt || '');
+    const lastSyncedAt = localStorage.getItem(SYNC_META_KEY) || '';
+    const needsSync =
+      !lastSyncedAt ||
+      (remoteUpdatedAt && remoteUpdatedAt !== lastSyncedAt) ||
+      this.glossary.length < data.terms.length;
+
+    if (!needsSync) return;
+
+    const byJa = new Map(this.glossary.map((g) => [g.ja, g]));
+    let changed = 0;
+    for (const item of data.terms) {
+      if (!item || !item.ja || !item.en) continue;
+      if (byJa.has(item.ja)) {
+        const existing = byJa.get(item.ja);
+        if (existing.en !== item.en || existing.note !== item.note) {
+          Object.assign(existing, item);
+          changed++;
+        }
+      } else {
+        this.glossary.push(item);
+        byJa.set(item.ja, item);
+        changed++;
+      }
+    }
+
+    try {
+      if (remoteUpdatedAt) localStorage.setItem(SYNC_META_KEY, remoteUpdatedAt);
+    } catch {}
+
+    if (changed > 0) {
+      this.saveGlossary();
+      this.renderGlossary();
+      console.info(`[Voxio] 公式教会用語集を自動同期しました（合計 ${this.glossary.length} 語）`);
+    }
   }
 
   initElements() {
